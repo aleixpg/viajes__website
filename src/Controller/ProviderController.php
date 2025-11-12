@@ -9,11 +9,8 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ProviderController extends AbstractController
 {
     #[Route('/providers', name: 'app_provider')]
-    public function index(): JsonResponse
+    public function index()
     {
-        return $this->json([
-            'message' => 'Welcome to your new controller!',
-            'path' => 'src/Controller/ProviderController.php',
-        ]);
+        return $this->render('providers/providers.html.twig');
     }
 }
