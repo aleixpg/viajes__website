@@ -34,7 +34,7 @@
                     <td>{{ provider.updatedAt|date('d/m/Y H:i:s') }}</td>
                     <td>
                         <a href="#" class="btn btn-primary">Editar</a>
-                        <a href="#" class="btn btn-danger">Eliminar</a>
+                        <a href="{{ path('app_provider_delete', {'id': provider.id}) }}" class="btn btn-danger" onclick="return confirm('¿Estás seguro de querer eliminar este proveedor?')">Eliminar</a>
                     </td>
                 </tr>
             {% endfor %}

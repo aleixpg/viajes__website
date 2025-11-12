@@ -49,4 +49,19 @@ final class ProviderController extends AbstractController
             'formProvider' => $formProvider->createView(),
         ]);
     }
+
+    //Delete a provider
+    #[Route('/providers/delete/{id}', name: 'app_provider_delete')]
+    public function deleteProvider($id, EntityManagerInterface $em)
+    {
+        $provider = $em->getRepository(Provider::class)->find($id);
+        if (!$provider) {
+            $this->addFlash('error', 'Proveedor no encontrado');
+            return $this->redirectToRoute('app_provider_all');
+        }
+        $em->remove($provider);
+        $em->flush();
+        $this->addFlash('success', 'Proveedor eliminado correctamente');
+        return $this->redirectToRoute('app_provider_all');
+    }
 }
