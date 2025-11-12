@@ -5,16 +5,23 @@
 {% endblock %}
 
 {% block body %}
-    <h1>Providers Create</h1>
-    {{ form_start(formProvider) }}
-        {{ form_row(formProvider.name) }}
-        {{ form_row(formProvider.mail) }}
-        {{ form_row(formProvider.phone) }}
-        {{ form_row(formProvider.type) }}
-        {{ form_row(formProvider.active) }}
-        {{ form_widget(formProvider.submit) }}
-        <a href="{{ path('app_provider_all') }}" class="btn btn-secondary">Cancelar</a>
-    {{ form_end(formProvider) }}
+    <div class="form-container">
+        <h1>Providers Create</h1>
+        {{ form_start(formProvider) }}
+            {{ form_row(formProvider.name) }}
+            {{ form_row(formProvider.mail) }}
+            {{ form_row(formProvider.phone) }}
+            {{ form_row(formProvider.type) }}
+            <div class="form-check mb-3">
+                {{ form_widget(formProvider.active) }}
+                {{ form_label(formProvider.active) }}
+            </div>
+            <div class="form-actions">
+                {{ form_widget(formProvider.submit, {'attr': {'class': 'btn btn-primary'}}) }}
+                <a href="{{ path('app_provider_all') }}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        {{ form_end(formProvider) }}
+    </div>
 {% endblock %}
 
 {% block javascripts %}

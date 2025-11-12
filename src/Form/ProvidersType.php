@@ -59,9 +59,9 @@ class ProvidersType extends AbstractType
             ])
             ->add('active', CheckboxType::class, [
                 'label' => 'Activo',
+                'required' => true,
                 'attr' => [
-                    'class' => 'form-control',
-                    'required' => true,
+                    'class' => 'form-check-input',
                 ],
             ])
             ->add('submit', SubmitType::class, [
