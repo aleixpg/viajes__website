@@ -35,10 +35,10 @@ class Provider
     #[ORM\Column]
     private ?bool $active = true;
 
-    #[ORM\Column]
+    #[ORM\Column(type: 'datetime_immutable')]
     private ?\DateTimeImmutable $createdAt = null;
 
-    #[ORM\Column]
+    #[ORM\Column(type: 'datetime_immutable')]
     private ?\DateTimeImmutable $updatedAt = null;
 
     // --- LOGICA DE FECHAS AUTOMÁTICAS (Lifecycle Callbacks) ---
