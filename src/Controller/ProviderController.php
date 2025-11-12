@@ -50,6 +50,32 @@ final class ProviderController extends AbstractController
         ]);
     }
 
+    //Edit a provider
+    #[Route('/providers/edit/{id}', name: 'app_provider_edit')]
+    public function editProvider($id, Request $request, EntityManagerInterface $em)
+    {
+        $provider = $em->getRepository(Provider::class)->find($id);
+        if (!$provider) {
+            $this->addFlash('error', 'Proveedor no encontrado');
+            return $this->redirectToRoute('app_provider_all');
+        }
+        $formProvider = $this->createForm(ProvidersType::class, $provider);
+        $formProvider->handleRequest($request);
+
+        if ($formProvider->isSubmitted() && $formProvider->isValid()) {
+            // This setUpdatedAt is not necessary because we set that in MySQL database
+            $provider->setUpdatedAt(new \DateTimeImmutable());
+            $em->persist($provider);
+            $em->flush();
+            $this->addFlash('success', 'Proveedor actualizado correctamente');
+            return $this->redirectToRoute('app_provider_all');
+        }
+
+        return $this->render('providers/providers_edit.html.twig', [
+            'formProvider' => $formProvider->createView(),
+        ]);
+    }
+
     //Delete a provider
     #[Route('/providers/delete/{id}', name: 'app_provider_delete')]
     public function deleteProvider($id, EntityManagerInterface $em)
