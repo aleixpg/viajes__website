@@ -6,40 +6,44 @@
 
 {% block body %}
     <h1>Providers</h1>
-    <a href="{{ path('app_provider_create') }}" class="btn btn-primary">Crear proveedor</a>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Correo electrónico</th>
-                <th>Teléfono</th>
-                <th>Tipo</th>
-                <th>Activo</th>
-                <th>Fecha de creación</th>
-                <th>Fecha de actualización</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for provider in listProviders %}
+    <a href="{{ path('app_provider_create') }}" class="btn btn-primary mb-3">Crear proveedor</a>
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
                 <tr>
-                    <td>{{ provider.id }}</td>
-                    <td>{{ provider.name }}</td>
-                    <td>{{ provider.mail }}</td>
-                    <td>{{ provider.phone }}</td>
-                    <td>{{ provider.type.value }}</td>
-                    <td>{{ provider.active ? 'Sí' : 'No' }}</td>
-                    <td>{{ provider.createdAt|date('d/m/Y H:i:s') }}</td>
-                    <td>{{ provider.updatedAt|date('d/m/Y H:i:s') }}</td>
-                    <td>
-                        <a href="{{ path('app_provider_edit', {'id': provider.id}) }}" class="btn btn-primary">Editar</a>
-                        <a href="{{ path('app_provider_delete', {'id': provider.id}) }}" class="btn btn-danger" onclick="return confirm('¿Estás seguro de querer eliminar este proveedor?')">Eliminar</a>
-                    </td>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo electrónico</th>
+                    <th>Teléfono</th>
+                    <th>Tipo</th>
+                    <th>Activo</th>
+                    <th>Fecha de creación</th>
+                    <th>Fecha de actualización</th>
+                    <th>Acciones</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table> 
+            </thead>
+            <tbody>
+                {% for provider in listProviders %}
+                    <tr>
+                        <td>{{ provider.id }}</td>
+                        <td>{{ provider.name }}</td>
+                        <td>{{ provider.mail }}</td>
+                        <td>{{ provider.phone }}</td>
+                        <td>{{ provider.type.value }}</td>
+                        <td>{{ provider.active ? 'Sí' : 'No' }}</td>
+                        <td>{{ provider.createdAt|date('d/m/Y H:i:s') }}</td>
+                        <td>{{ provider.updatedAt|date('d/m/Y H:i:s') }}</td>
+                        <td>
+                            <div class="d-flex flex-column flex-sm-row gap-2">
+                                <a href="{{ path('app_provider_edit', {'id': provider.id}) }}" class="btn btn-primary btn-sm">Editar</a>
+                                <a href="{{ path('app_provider_delete', {'id': provider.id}) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de querer eliminar este proveedor?')">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}
 
 {% block javascripts %}
