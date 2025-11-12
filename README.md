@@ -2,6 +2,25 @@
 
 This is a Symfony project running in a Docker environment.
 
+## Letter from Developer
+
+I want to say that I started this project without knowing anything about PHP, Symfony, and Twig. That's the main reason why I took a few extra days to complete it (I was also busy the whole weekend). There was a 4-hour course on YouTube which helped me a lot to get started.
+
+It took me a while, but at least I learned some PHP and Twig. It seems fast and secure. As I said, I had no experience with this development stack, which means that this project isn't perfect, but at least I did it with full motivation.
+
+I hope you like it,
+Aleix.
+
+## Minimum requirements
+
+- [x] Develop the application in PHP and use the Symfony framework.
+- [x] Create a MySQL database.
+- [x] Use Twig for creating the views.
+- [x] Do not use Symfony commands to automatically generate a CRUD.
+- [x] Create an accessible Git repository.
+- [x] It would be great if your project could be deployed using Docker.
+- [x] Create a responsive application.
+
 ## Deployment
 
 ### Prerequisites
@@ -24,7 +43,7 @@ This is a Symfony project running in a Docker environment.
     You can copy the `.env` file if it exists.
 
     ```
-    DATABASE_URL="mysql://symfony_user:password@db:3306/symfony_db?serverVersion=8.0&charset=utf8mb4"
+    DATABASE_URL="mysql://symfony_user:p@ss0ord@db:3306/symfony_db?serverVersion=8.0&charset=utf8mb4"
     ```
 
 3.  **Build and start the containers**
