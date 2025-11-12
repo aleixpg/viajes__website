@@ -99,12 +99,12 @@ class Provider
         return $this;
     }
 
-    public function getType(): ?string
+    public function getType(): ?ProviderType
     {
         return $this->type;
     }
 
-    public function setType(string $type): static
+    public function setType(ProviderType $type): static
     {
         $this->type = $type;
 
